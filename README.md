@@ -139,7 +139,7 @@ cd Electricity-Billing-System
 Open your MySQL client and run the following SQL to create the database and tables:
 
 ```sql
-CREATE DATABASE IF NOT EXISTS bill_system;
+CREATE DATABASE Bill_system;
 USE Bill_system;
 
 CREATE TABLE new_customer (
@@ -190,7 +190,7 @@ CREATE TABLE tax (
 INSERT INTO tax VALUES (5, 100, 50, 20, 10, 30);
 
 -- Create an Admin account (seed data)
-INSERT INTO Signup VALUES ('ADMIN001', 'admin', '  ', 'admin123', 'Admin');
+INSERT INTO Signup VALUES ('ADMIN001', 'admin', 'Administrator', 'admin123', 'Admin');
 ```
 
 ### 3. Update Database Credentials
@@ -219,7 +219,7 @@ Open the project root folder in **IntelliJ IDEA**. The `.iml` project file will 
 
 ## ▶️ Running the Application
 
-Set `before` (or `Login`) as the **main class** and run the project.
+Set `electricity.billing.system.before.Splash` (or `Login`) as the **main class** and run the project.
 
 - The **Splash screen** displays for 3 seconds, then the **Login** window opens.
 - Log in as **Admin** to manage customers and billing.
