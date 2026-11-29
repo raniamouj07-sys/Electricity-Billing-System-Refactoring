@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface BillingRepository {
-
+   /*
     TaxRates getTaxRates();
 
     void save(Bill bill);
@@ -22,5 +22,5 @@ public interface BillingRepository {
 
     boolean markAsPaid(
             String meterNo, String month
-    );
+    );*/
 }

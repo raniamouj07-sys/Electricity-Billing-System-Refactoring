@@ -1,4 +1,4 @@
 package electricity.billing.system.after.repository;
 
-public class JdbcBillingRepository implements BillRepository{
+public class JdbcBillingRepository implements BillingRepository{
 }
