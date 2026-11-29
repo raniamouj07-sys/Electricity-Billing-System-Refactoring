@@ -219,7 +219,7 @@ Open the project root folder in **IntelliJ IDEA**. The `.iml` project file will 
 
 ## ▶️ Running the Application
 
-Set `electricity.billing.system.Splash` (or `Login`) as the **main class** and run the project.
+Set `electricity.billing.system.before.Splash` (or `Login`) as the **main class** and run the project.
 
 - The **Splash screen** displays for 3 seconds, then the **Login** window opens.
 - Log in as **Admin** to manage customers and billing.
