@@ -32,3 +32,44 @@ principle in the case of appearance of new types of meters for example .
 - Applied DRY through constructor delegation and centralized configuration handling.
 - Chose to not add a Customer object dependency. it reduces the coupling so it is easier and better to retrieve when both are independent (for example billingStrategy
 will need only the BillType not the actual customer so it will cause unecesary computations)
+
+---> Unit testing on all these main model: Meter, User and Customer.
+
+### Repository/DAO:
+- In the following files we introduced the Repository/DAO (seen in previous labs like sqlDao etc) to centralize account-related database operations previously embedded in Swing classes.
+
+
+- **Remark**:  Individual retrieval methods will return null when no record exists, while methods retrieving multiple records will return an empty list
+### Repository Layer — Repository/DAO Pattern
+
+#### Common improvements
+
+- Introduced the **Repository/DAO pattern** to centralize database operations previously scattered across Swing classes.
+- Applied **SRP** by separating persistence from business and presentation logic.
+- Applied **DIP and Dependency Injection** through the `ConnectionProvider` abstraction.
+- Supported **OCP** by allowing alternative connection provider implementations.
+- Replaced SQL string concatenation with parameterized queries using `PreparedStatement`, preventing SQL injection through query parameters.
+- Introduced try-with-resources for automatic JDBC resource management.
+- Replaced generic exception handling with specific `SQLException` propagation.
+- Returned domain objects instead of directly exposing JDBC `ResultSet` objects, reducing coupling and improving testability.
+
+#### UserRepository
+
+- Centralized authentication-related database operations and account registration.
+- Prevented existing customer accounts from being overwritten during registration.
+- Enabled shared transaction management for atomic customer and account creation.
+- Centralized user role conversion while preserving compatibility with the existing database.
+
+#### CustomerRepository
+- The main purpose of this class, apart from applying the **DRY principle**, is to reduce the number of database queries. The meter dropdown, name dropdown and customer table previously required three separate queries fetching information from the same `new_customer` table. Instead, we can retrieve a `List<Customer>` once and reuse it for all three UI components.
+- Centralized duplicated customer retrieval operations.
+- Random meter identifier generation inside the UI → delegated to the `Meter` model, with uniqueness to be enforced through database constraints.
+- Did not introduce a customer deletion method since it is not used in the legacy implementation.
+- Applied **Introduce Parameter Object** by passing `Customer` objects instead of multiple individual attributes.
+- Enabled shared transaction management with `UserRepository` to preserve data consistency.
+#### MeterRepository
+- Centralized meter registration and retrieval operations.
+- Applied **Introduce Parameter Object** by using the `Meter` domain model instead of individual configuration parameters.
+- Preserved database compatibility through enum conversions while maintaining type safety.
+- Applied **DRY** by centralizing meter retrieval for reuse across customer and billing modules.
+- Reduced coupling and prepared the billing module for integration with the **Strategy pattern**.
