@@ -10,11 +10,19 @@ public final class BillCalculationService {
     private final BillingCustomerDirectory directory;
     private final Map<BillType,BillingStrategy> strategies;
 
-    public BillCalculationService(BillingRepository bills, BillingCustomerDirectory directory, Map<BillType,BillingStrategy> strategies) {
-        this.bills = Objects.requireNonNull(bills); this.directory = Objects.requireNonNull(directory); this.strategies = Map.copyOf(strategies);
+    public BillCalculationService(BillingRepository bills,
+                                  BillingCustomerDirectory directory,
+                                  Map<BillType,BillingStrategy> strategies) {
+
+        this.bills = Objects.requireNonNull(bills);
+        this.directory = Objects.requireNonNull(directory);
+        this.strategies = Map.copyOf(strategies);
     }
 
-    public List<Customer> customers(User actor) { BillingAccess.requireAdmin(actor); return directory.findAllCustomers(); }
+    public List<Customer> customers(User actor) {
+        BillingAccess.requireAdmin(actor);
+        return directory.findAllCustomers();
+    }
 
     public Bill calculate(User actor, String meterNo, String month, int units) {
         BillingAccess.requireAdmin(actor);
@@ -37,7 +45,9 @@ public final class BillCalculationService {
             throw new IllegalStateException("No strategy configured for this bill type.");
 
         Bill bill = new Bill(meterNo,canonical,units,strategy.calculate(units,bills.getTaxRates()),BillStatus.UNPAID);
+
         bills.save(bill);
+
         return bill;
     }
 }
