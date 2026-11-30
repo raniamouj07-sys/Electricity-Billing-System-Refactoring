@@ -1,4 +1,4 @@
 package electricity.billing.system.after.controller;
 
-public class CalculateBilllController {
+public class CalculateBillController {
 }
