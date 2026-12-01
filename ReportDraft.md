@@ -73,3 +73,22 @@ will need only the BillType not the actual customer so it will cause unecesary c
 - Preserved database compatibility through enum conversions while maintaining type safety.
 - Applied **DRY** by centralizing meter retrieval for reuse across customer and billing modules.
 - Reduced coupling and prepared the billing module for integration with the **Strategy pattern**.
+
+### UserRepository — Unit Testing
+-  JUnit 5 and Mockito to test repository behavior independently of the MySQL database.
+- Used mocks and stubs to simulate ConnectionProvider, Connection, PreparedStatement and ResultSet behavior.
+- Applied DRY by centralizing common test initialization using @BeforeEach.
+- Demonstrated the testability benefits of Dependency Injection, DIP and low coupling.
+- Identified the need for complementary integration tests to validate actual SQL execution and database constraints.
+
+#### CustomerRepository and MeterRepository — Unit Testing
+
+- Used Mockito mocks and stubs to test customer and meter persistence independently of the MySQL database.
+- Simulated multiple database records to verify correct iteration and construction of customer collections.
+- Verified that customer retrieval through `findAll()` executes a single query per invocation, supporting the planned reuse of customer data across multiple UI components.
+- Tested successful retrieval, missing records, empty collections and affected-row counts.
+- Verified SQL parameter binding for customer creation, contact information updates and meter registration.
+- Verified that externally supplied connections are not closed, committed or rolled back by `CustomerRepository`, preserving shared transaction ownership.
+- Tested bidirectional enum conversions in `MeterRepository`, ensuring compatibility between domain models and database values, particularly the `BillType` required by the Strategy pattern.
+- Verified rejection of invalid stored meter configurations.
+- Verified exception propagation and JDBC resource cleanup even when database execution or domain object construction fails.
