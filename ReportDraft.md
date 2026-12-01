@@ -92,3 +92,23 @@ will need only the BillType not the actual customer so it will cause unecesary c
 - Tested bidirectional enum conversions in `MeterRepository`, ensuring compatibility between domain models and database values, particularly the `BillType` required by the Strategy pattern.
 - Verified rejection of invalid stored meter configurations.
 - Verified exception propagation and JDBC resource cleanup even when database execution or domain object construction fails.
+
+### Services:
+#### Authentication service:
+- The legacy application provides administrator registration without sufficient authorization.(which defies its whole purpose). We are reusing the isAdmin() method implemented in our User mode.
+- This respects SRP and Separation of Concerns.(no javafx or any UI in our class).
+- Dependency Injection: Receives the repository through its constructor.
+- Extract Method: Introduced validateRequired() and registrationSucceeded()
+#### Customer service:
+- this one will contain the actual rollback behavior (both repository insertions will be rolled back together)
+- Introduced shared transaction management across CustomerRepository and UserRepository, ensuring atomic customer and account creation through commit and rollback.
+- Moved meter identifier generation out of the UI and introduced availability checks and retry logic to reduce identifier collisions.
+- Applied DRY and Fail Fast through reusable customer information validation before persistence operations.
+#### Service integrations test: 
+- Validated collaboration between the Service, Repository and Database layers using real MySQL connections.
+- Verified the complete customer lifecycle, from customer creation and account initialization to registration and authentication.
+- Validated administrator account creation through the authentication service.
+- Introduced a Mockito **Spy** to simulate a controlled account initialization failure while preserving real database operations.
+- Verified automatic transaction rollback by checking that no partial customer record remains in MySQL after account initialization fails.
+- Validated customer and meter registration workflows, contact information persistence and duplicate meter prevention.
+- Complemented isolated service unit tests by verifying actual database effects and interactions between architectural layers.
