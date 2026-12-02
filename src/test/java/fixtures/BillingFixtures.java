@@ -1,16 +1,18 @@
+package fixtures;
+
 import electricity.billing.system.after.model.*;
 import electricity.billing.system.after.repository.*;
 import electricity.billing.system.after.service.BillingCustomerDirectory;
 import java.util.*;
 
 /** Test-only fake implementations; never use these in production. */
-final class BillingFixtures {
-    static final TaxRates RATES = new TaxRates(5,100,50,20,10,30);
-    static final User ADMIN = new User(null,"admin","Admin",UserType.ADMIN);
-    static final User A = new User("M1","a","Alice",UserType.CUSTOMER);
-    static final User B = new User("M2","b","Bob",UserType.CUSTOMER);
+public final class BillingFixtures {
+    public static final TaxRates RATES = new TaxRates(5,100,50,20,10,30);
+    public static final User ADMIN = new User(null,"admin","Admin",UserType.ADMIN);
+    public static final User A = new User("M1","a","Alice",UserType.CUSTOMER);
+    public static final User B = new User("M2","b","Bob",UserType.CUSTOMER);
 
-    static final class MemoryBills implements BillingRepository {
+    public static final class MemoryBills implements BillingRepository {
         private final List<Bill> data = new ArrayList<>();
         public TaxRates getTaxRates() { return RATES; }
 
@@ -36,7 +38,7 @@ final class BillingFixtures {
     }
 
 
-    static final class Directory implements BillingCustomerDirectory {
+    public static final class Directory implements BillingCustomerDirectory {
 
         public List<Customer> findAllCustomers() { return List.of(customer("M1","Alice"),customer("M2","Bob")); }
 

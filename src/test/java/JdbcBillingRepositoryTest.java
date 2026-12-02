@@ -15,24 +15,42 @@ class JdbcBillingRepositoryTest {
 
     @BeforeEach
     void setup() {
-        String url=System.getenv("TEST_DB_URL"), user=System.getenv("TEST_DB_USER"), password=System.getenv("TEST_DB_PASSWORD");
+        String url=System.getenv("TEST_DB_URL"),
+                user=System.getenv("TEST_DB_USER"),
+                password=System.getenv("TEST_DB_PASSWORD");
 
-        assumeTrue(url!=null && user!=null && password!=null,"Configure test database environment variables to run JDBC tests.");
+        assumeTrue(url!=null && user!=null && password!=null,
+                "Configure test database environment variables to run JDBC tests.");
 
         assertTrue(url.matches("jdbc:mysql://[^/]+/Bill_system_test(?:\\?.*)?"),"Use only Bill_system_test.");
 
-        provider=()->DriverManager.getConnection(url,user,password); repo=new JdbcBillingRepository(provider);
+        provider=()->DriverManager.getConnection(url,user,password);
+        repo=new JdbcBillingRepository(provider);
     }
 
     @AfterEach
     void cleanup() throws SQLException {
-        if(provider==null) return;
-        try(Connection c=provider.getConnection(); PreparedStatement ps=c.prepareStatement("DELETE FROM bill WHERE meter_no = ?")) { ps.setString(1,meter); ps.executeUpdate(); }
+        if(provider==null)
+            return;
+
+        try(Connection c=provider.getConnection();
+            PreparedStatement ps=c.prepareStatement("DELETE FROM bill WHERE meter_no = ?"))
+        {
+            ps.setString(1,meter); ps.executeUpdate();
+        }
     }
 
     @Test
     void readConfiguredTaxRates() {
-        assertEquals(new TaxRates(5,100,50,20,10,30),repo.getTaxRates());
+
+        assertEquals(new TaxRates(
+                        5,
+                        100,
+                        50,
+                        20,
+                        10,
+                        30),
+                repo.getTaxRates());
     }
 
     @Test
@@ -43,24 +61,31 @@ class JdbcBillingRepositoryTest {
 
         Bill b=repo.findByMeterAndMonth(meter,"January").orElseThrow();
 
-        assertEquals(690,b.getTotalBill()); assertEquals(100,b.getUnit()); assertEquals(BillStatus.UNPAID,b.getStatus());
+        assertEquals(690,b.getTotalBill());
+        assertEquals(100,b.getUnit());
+        assertEquals(BillStatus.UNPAID,b.getStatus());
 
-        assertEquals(1,repo.findByMeterNo(meter).size()); assertTrue(repo.findAll().stream().anyMatch(x->x.getMeterNo().equals(meter)));
+        assertEquals(1,repo.findByMeterNo(meter).size());
+        assertTrue(repo.findAll().stream().anyMatch(x->x.getMeterNo().equals(meter)));
 
         assertThrows(DuplicateBillException.class,()->repo.save(b));
 
-        assertTrue(repo.markAsPaid(meter,"January")); assertFalse(repo.markAsPaid(meter,"January"));
+        assertTrue(repo.markAsPaid(meter,"January"));
+        assertFalse(repo.markAsPaid(meter,"January"));
 
         assertEquals(BillStatus.PAID,repo.findByMeterAndMonth(meter,"January").orElseThrow().getStatus());
 
         assertFalse(repo.markAsPaid(meter,"February"));
     }
+
     @Test
     void legacySpellingAndPreparedStatement() throws SQLException {
 
         try(Connection c=provider.getConnection();
-            PreparedStatement ps=c.prepareStatement("INSERT INTO bill (meter_no,month,unit,total_bill,status) VALUES (?, 'January', 0, 190, 'Not Paid')")) {
-            ps.setString(1,meter); ps.executeUpdate();
+            PreparedStatement ps=c.prepareStatement("INSERT INTO bill (meter_no,month,unit,total_bill,status) VALUES (?, 'January', 0, 190, 'Not Paid')"))
+        {
+            ps.setString(1,meter);
+            ps.executeUpdate();
         }
 
         assertEquals(BillStatus.UNPAID,repo.findByMeterAndMonth(meter,"January").orElseThrow().getStatus());

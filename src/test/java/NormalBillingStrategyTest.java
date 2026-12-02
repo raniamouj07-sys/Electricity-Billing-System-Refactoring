@@ -11,11 +11,25 @@ class NormalBillingStrategyTest {
 
     private final TaxRates rates = new TaxRates(5,100,50,20,10,30);
 
-    @ParameterizedTest @CsvSource({"0,190", "1,195", "100,690", "200,1190"})
-    void preservesLegacyFormula(int units, int expected) { assertEquals(expected, strategy.calculate(units,rates)); }
+    @ParameterizedTest
+    @CsvSource({"0,190", "1,195", "100,690", "200,1190"})
+    void preservesLegacyFormula(int units, int expected) {
+        assertEquals(expected, strategy.calculate(units,rates));
+    }
 
     @Test
-    void serviceTaxNotApplied() { assertEquals(690, strategy.calculate(100,new TaxRates(5,100,50,999,10,30))); }
+    void serviceTaxNotApplied() {
+        assertEquals(690,
+                strategy.calculate(100,
+                        new TaxRates(
+                                5,
+                                100,
+                                50,
+                                999,
+                                10,
+                                30)
+                ));
+    }
 
     @Test
     void rejectsNegativeAndOverflow() {
