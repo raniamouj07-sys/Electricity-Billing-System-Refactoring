@@ -1,4 +1,9 @@
 package electricity.billing.system.after.command;
 
-public class GenerateBillCommand {
+import java.util.function.Consumer;
+public final class GenerateBillCommand extends NavigationCommand {
+
+    public GenerateBillCommand(Consumer<String> navigate) {
+        super(navigate,"generate-bill.fxml");
+    }
 }
