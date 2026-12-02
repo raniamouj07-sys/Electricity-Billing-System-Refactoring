@@ -1,39 +1,75 @@
 package electricity.billing.system.after.navigation;
 
 import javafx.fxml.FXMLLoader;
-import javafx.scene.*;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Callback;
+
 import java.io.IOException;
+import java.net.URL;
 import java.util.Objects;
 
-public class SceneManager {
+public final class SceneManager {
+
     private final Stage stage;
-    private Callback<Class<?>,Object> controllerFactory;
+
+    private Callback<Class<?>, Object> controllerFactory;
 
     public SceneManager(Stage stage) {
-        this.stage=stage;
+
+        this.stage = Objects.requireNonNull(stage);
     }
 
-    public void setControllerFactory(Callback<Class<?>,Object> factory) {
-        controllerFactory=Objects.requireNonNull(factory);
+    public void setControllerFactory(
+            Callback<Class<?>, Object> controllerFactory) {
+
+        this.controllerFactory =
+                Objects.requireNonNull(controllerFactory);
     }
 
-    public void switchScene(String fxmlFile) throws IOException {
-        FXMLLoader loader=new FXMLLoader(Objects.requireNonNull(getClass().getResource("/view/"+fxmlFile)));
+    public void switchScene(String fxmlFile)
+            throws IOException {
 
-        if (controllerFactory!=null)
-            loader.setControllerFactory(controllerFactory);
+        URL fxmlResource =
+                getClass().getResource("/view/" + fxmlFile);
 
-        Parent root=loader.load();
-
-        if (stage.getScene()==null) {
-            Scene scene=new Scene(root);
-            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/application.css")).toExternalForm());
-            stage.setScene(scene);
+        if (fxmlResource == null) {
+            throw new IOException(
+                    "FXML file not found: " + fxmlFile
+            );
         }
-        else
-            stage.getScene().setRoot(root);
+
+        FXMLLoader loader = new FXMLLoader(fxmlResource);
+
+        if (controllerFactory != null) {
+            loader.setControllerFactory(controllerFactory);
+        }
+
+        Parent root = loader.load();
+
+        Scene scene = stage.getScene();
+
+        if (scene == null) {
+
+            scene = new Scene(root);
+
+            URL stylesheet = getClass().getResource(
+                    "/css/application.css"
+            );
+
+            if (stylesheet != null) {
+                scene.getStylesheets().add(
+                        stylesheet.toExternalForm()
+                );
+            }
+
+            stage.setScene(scene);
+
+        } else {
+
+            scene.setRoot(root);
+        }
 
         stage.show();
     }
