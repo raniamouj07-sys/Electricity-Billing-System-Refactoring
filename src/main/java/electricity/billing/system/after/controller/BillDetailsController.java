@@ -1,4 +1,34 @@
 package electricity.billing.system.after.controller;
 
-public class BillDetailsController {
+import electricity.billing.system.after.model.*;
+import electricity.billing.system.after.service.BillGenerationService;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+public final class BillDetailsController extends BillingPage {
+    @FXML private TableView<Bill> table;
+    private final BillGenerationService service;
+    private final User actor;
+
+    public BillDetailsController(BillGenerationService service,User actor,Runnable back) {
+        super(back);
+        this.service=service;
+        this.actor=actor;
+    }
+
+    @FXML
+    private void initialize() {
+        BillTable.configure(table);
+        refresh();
+    }
+
+    @FXML
+    private void refresh() {
+        run(() -> service.history(actor),
+                list -> table.getItems().setAll(list));
+    }
+
+    @FXML
+    private void printHistory() {
+        print(table);
+    }
 }

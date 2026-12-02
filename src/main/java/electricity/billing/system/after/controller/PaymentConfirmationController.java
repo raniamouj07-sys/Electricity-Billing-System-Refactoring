@@ -1,4 +1,36 @@
 package electricity.billing.system.after.controller;
 
-public class PaymentConfirmationController {
+import electricity.billing.system.after.model.*;
+import electricity.billing.system.after.service.PaymentService;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+public final class PaymentConfirmationController extends BillingPage {
+    @FXML private Label details;
+    @FXML private Button confirmButton;
+    private final PaymentService service;
+    private final User actor;
+    private final Bill pending;
+
+    public PaymentConfirmationController(PaymentService service,User actor,Bill pending,Runnable back) {
+        super(back);
+        this.service=service;
+        this.actor=actor;
+        this.pending=pending;
+    }
+
+    @FXML
+    private void initialize() {
+        details.setText(
+                "Meter: " + pending.getMeterNo()
+                + "\nMonth: " + pending.getMonth()
+                + "\nAmount: " + pending.getTotalBill());
+    }
+
+    @FXML
+    private void confirm() {
+        run(() -> service.pay(actor,pending.getMonth(),pending.getTotalBill()), b -> {
+            confirmButton.setDisable(true);
+            message.setText("Simulated payment successful. Status: " + b.getStatus().getValue());
+        });
+    }
 }
