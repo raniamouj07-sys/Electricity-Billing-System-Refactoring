@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
-
-</AnchorPane>
+<?import javafx.geometry.Insets?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="electricity.billing.system.after.controller.BillDetailsController" fx:id="page" spacing="12" prefWidth="800" prefHeight="600" stylesheets="@../css/billing.css" styleClass="billing-page">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+    <Label text="Bill Details" styleClass="page-title"/>
+    <HBox spacing="10"><Button text="Refresh" onAction="#refresh"/><Button text="Print" onAction="#printHistory"/></HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+    <Label fx:id="message" wrapText="true" styleClass="billing-message"/>
+    <Button text="Back" onAction="#back" styleClass="secondary-button"/>
+</VBox>
