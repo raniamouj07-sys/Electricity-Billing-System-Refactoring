@@ -4,7 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public final class DatabaseConnection {
+public final class DatabaseConnection  implements ConnectionProvider{
 
     private static final DatabaseConnection INSTANCE =
             new DatabaseConnection();
