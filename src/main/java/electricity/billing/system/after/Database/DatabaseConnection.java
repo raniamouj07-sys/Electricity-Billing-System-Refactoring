@@ -4,7 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public final class DatabaseConnection  implements ConnectionProvider{
+public final class DatabaseConnection {
 
     private static final DatabaseConnection INSTANCE =
             new DatabaseConnection();
@@ -15,7 +15,7 @@ public final class DatabaseConnection  implements ConnectionProvider{
     public static DatabaseConnection getInstance() {
         return INSTANCE;
     }
-    @Override
+
     public Connection getConnection() throws SQLException {
 
         String url = System.getenv().getOrDefault(

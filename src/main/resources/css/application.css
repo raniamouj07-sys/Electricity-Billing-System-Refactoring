@@ -1,0 +1,51 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: #F4F6F9;
+}
+
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E3A5F;
+}
+
+.button {
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.primary-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.secondary-button {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #1E3A5F;
+}
+
+.text-field, .password-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.error-label {
+    -fx-text-fill: #DC2626;
+}
+
+.success-label {
+    -fx-text-fill: #16A34A;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+}
