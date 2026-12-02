@@ -112,3 +112,22 @@ will need only the BillType not the actual customer so it will cause unecesary c
 - Verified automatic transaction rollback by checking that no partial customer record remains in MySQL after account initialization fails.
 - Validated customer and meter registration workflows, contact information persistence and duplicate meter prevention.
 - Complemented isolated service unit tests by verifying actual database effects and interactions between architectural layers.
+
+#### Shared JavaFX Infrastructure — Navigation and Application Initialization
+
+- Centralized application navigation through SceneManager, reusing a single Stage and Scene rather than creating independent windows.
+- Preserved the shared FXML directory and CSS conventions.
+- Applied Dependency Inversion by allowing SceneManager to depend on the JavaFX Callback abstraction rather than a concrete controller factory.
+- Introduced explicit FXML resource error handling.
+- Supported constructor-based Dependency Injection through a registration-based ControllerFactory.
+- Centralized authentication state and pending customer registration information through SessionContext.
+- Established Main as the Composition Root, centralizing database, repository, service and navigation dependency initialization.
+- Preserved backward compatibility with controllers using accessible no-argument constructors.
+- Prepared shared infrastructure for integration of both members' controllers without duplicating dependencies.
+
+#### Shared Infrastructure — Unit Testing
+
+- Validated authenticated session lifecycle, role identification and logout cleanup.
+- Verified isolation of pending registration information from authenticated user identity.
+- Verified controller creation, correct dependency injection and shared dependency identity.
+- Tested factory extensibility, default constructor compatibility and invalid configuration handling.
