@@ -7,7 +7,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-/** Opt-in integration test: uses a separate, explicitly configured MySQL test database. */
+@Tag("integration")
 class JdbcBillingRepositoryTest {
     private ConnectionProvider provider;
     private JdbcBillingRepository repo;
