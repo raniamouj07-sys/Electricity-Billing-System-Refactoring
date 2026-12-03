@@ -43,7 +43,6 @@
                 <Label text="Register as"/>
 
                 <ComboBox fx:id="userTypeComboBox"
-                          onAction="#handleRoleChange"
                           maxWidth="Infinity"/>
 
             </VBox>

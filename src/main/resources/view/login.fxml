@@ -19,7 +19,7 @@
     <VBox alignment="CENTER"
           spacing="18"
           maxWidth="380"
-          maxHeight="USE_PREF_SIZE">
+          maxHeight="-Infinity">
 
         <padding>
             <Insets top="30"

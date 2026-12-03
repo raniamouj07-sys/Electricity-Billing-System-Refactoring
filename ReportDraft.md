@@ -200,3 +200,21 @@ will need only the BillType not the actual customer so it will cause unecesary c
 - Preserved independent controller instances while maintaining shared application state.
 - Established the splash screen as the application entry interface, followed by authentication.
 - Prepared the shared application infrastructure for integration with Member 2's presentation and business components.
+
+#### Presentation Layer — Controller and Workflow Integration Testing
+
+- Introduced reusable JavaFX testing infrastructure to centralize toolkit initialization, JavaFX thread management, FXML loading and graphical component retrieval.
+- Applied DRY and Extract Method to eliminate duplicated testing infrastructure across controller test classes.
+- Tested actual production controllers and FXML interfaces without introducing temporary controllers or modifying production method visibility.
+- Verified FXML field injection, constructor-based dependency injection and graphical event handling through actual JavaFX components.
+- Isolated presentation-layer behavior from database operations using Mockito to mock service dependencies.
+- Used ArgumentCaptor to validate domain objects constructed from graphical form inputs.
+- Verified authentication state management, role-based interface restrictions and customer identity preservation.
+- Validated recovery from database and navigation failures, including prevention of repeated customer and meter registration.
+- Verified that customer listing initialization uses a single retrieval operation and that local filtering and reset do not introduce additional service calls.
+- Validated avoidance of unnecessary customer update operations when submitted information remains unchanged.
+- Verified preservation of immutable customer state following unsuccessful persistence.
+- Tested asynchronous splash screen navigation without blocking the JavaFX Application Thread.
+- Introduced cross-controller workflow integration tests using the real SceneManager, ControllerFactory and shared SessionContext.
+- Verified Scene reuse, pending meter identifier transfer and display of updated customer information across successive interfaces.
+- Maintained independence from MySQL and Member 2's unfinished presentation components during controller testing.

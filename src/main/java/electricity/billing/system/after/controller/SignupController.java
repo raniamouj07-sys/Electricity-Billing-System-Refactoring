@@ -74,14 +74,27 @@ public final class SignupController {
 
         identifierField.textProperty().addListener(
                 (observable, oldValue, newValue) -> {
+
                     verifiedMeterNumber = null;
-                    if (userTypeComboBox.getValue() == UserType.CUSTOMER) {
+
+                    if (userTypeComboBox.getValue()
+                            == UserType.CUSTOMER) {
+
                         nameField.clear();
                     }
                 }
         );
+
+        userTypeComboBox.valueProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                    handleRoleChange();
+                }
+        );
+
         userTypeComboBox.setValue(UserType.CUSTOMER);
+
         configureFields();
+
         messageLabel.setText("");
     }
     @FXML
