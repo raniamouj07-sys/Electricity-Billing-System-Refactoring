@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="electricity.billing.system.after.controller.SplashController"
+           prefWidth="800"
+           prefHeight="600">
+
+    <VBox alignment="CENTER"
+          spacing="24"
+          maxWidth="500"
+          maxHeight="-Infinity">
+
+        <padding>
+            <Insets top="30"
+                    right="30"
+                    bottom="30"
+                    left="30"/>
+        </padding>
+
+        <Label text="Electricity Billing System"
+               styleClass="page-title"
+               wrapText="true"/>
+
+        <Label text="Electricity Management Application"/>
+
+        <ProgressIndicator progress="-1"
+                           prefWidth="45"
+                           prefHeight="45"
+                           maxWidth="45"
+                           maxHeight="45"/>
+
+        <Label fx:id="messageLabel"
+               text="Starting application..."
+               wrapText="true"/>
+
+    </VBox>
+
+</StackPane>

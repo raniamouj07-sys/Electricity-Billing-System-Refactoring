@@ -14,6 +14,15 @@ import electricity.billing.system.after.navigation.SceneManager;
 import electricity.billing.system.after.navigation.SessionContext;
 import electricity.billing.system.after.navigation.ControllerFactory;
 
+import electricity.billing.system.after.controller.SplashController;
+import electricity.billing.system.after.controller.LoginController;
+import electricity.billing.system.after.controller.SignupController;
+import electricity.billing.system.after.controller.NewCustomerController;
+import electricity.billing.system.after.controller.MeterInfoController;
+import electricity.billing.system.after.controller.CustomerDetailsController;
+import electricity.billing.system.after.controller.ViewInformationController;
+import electricity.billing.system.after.controller.UpdateInformationController;
+
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -58,9 +67,77 @@ public class Main extends Application {
         ControllerFactory controllerFactory =
                 new ControllerFactory();
 
+        controllerFactory.register(
+                SplashController.class,
+                () -> new SplashController(sceneManager)
+        );
+
+        controllerFactory.register(
+                LoginController.class,
+                () -> new LoginController(
+                        authenticationService,
+                        sceneManager,
+                        sessionContext
+                )
+        );
+
+        controllerFactory.register(
+                SignupController.class,
+                () -> new SignupController(
+                        authenticationService,
+                        sceneManager,
+                        sessionContext
+                )
+        );
+
+        controllerFactory.register(
+                NewCustomerController.class,
+                () -> new NewCustomerController(
+                        customerService,
+                        sceneManager,
+                        sessionContext
+                )
+        );
+
+        controllerFactory.register(
+                MeterInfoController.class,
+                () -> new MeterInfoController(
+                        customerService,
+                        sceneManager,
+                        sessionContext
+                )
+        );
+
+        controllerFactory.register(
+                CustomerDetailsController.class,
+                () -> new CustomerDetailsController(
+                        customerService,
+                        sceneManager,
+                        sessionContext
+                )
+        );
+
+        controllerFactory.register(
+                ViewInformationController.class,
+                () -> new ViewInformationController(
+                        customerService,
+                        sceneManager,
+                        sessionContext
+                )
+        );
+
+        controllerFactory.register(
+                UpdateInformationController.class,
+                () -> new UpdateInformationController(
+                        customerService,
+                        sceneManager,
+                        sessionContext
+                )
+        );
+
         sceneManager.setControllerFactory(controllerFactory);
 
-        sceneManager.switchScene("dashboard.fxml");
+        sceneManager.switchScene("splash.fxml");
     }
 
     public static void main(String[] args) {
