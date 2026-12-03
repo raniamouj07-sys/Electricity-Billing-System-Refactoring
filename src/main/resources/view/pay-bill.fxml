@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="electricity.billing.system.after.controller.PayBillController" fx:id="page" spacing="12" prefWidth="800" prefHeight="600" stylesheets="@../css/billing.css" styleClass="billing-page">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+    <Label text="Pay Bill" styleClass="page-title"/>
+    <Label text="Select an outstanding bill"/><ComboBox fx:id="bill" promptText="Select month"/>
+    <Label fx:id="details" wrapText="true"/>
+    <Button text="Review simulated payment" onAction="#proceed" styleClass="primary-button"/>
+    <Label fx:id="message" wrapText="true" styleClass="billing-message"/>
+    <Button text="Back" onAction="#back" styleClass="secondary-button"/>
+</VBox>

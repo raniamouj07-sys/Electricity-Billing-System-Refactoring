@@ -1,0 +1,5 @@
+.billing-page { -fx-background-color: #F4F6F9; }
+.billing-message { -fx-text-fill: #1E3A5F; -fx-font-weight: bold; }
+.billing-page .table-view { -fx-background-color: white; }
+.billing-page .text-area { -fx-font-family: monospace; }
+.billing-page .scroll-pane { -fx-background-color: transparent; }
