@@ -14,6 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <javafx.version>17.0.14</javafx.version>
         <junit.version>5.11.4</junit.version>
+        <test.excludedGroups>integration</test.excludedGroups>
     </properties>
 
     <dependencies>
@@ -96,7 +97,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
-                    <excludedGroups>integration</excludedGroups>
+                    <excludedGroups>${test.excludedGroups}</excludedGroups>
                 </configuration>
             </plugin>
 
