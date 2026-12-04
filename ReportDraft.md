@@ -131,3 +131,90 @@ will need only the BillType not the actual customer so it will cause unecesary c
 - Verified isolation of pending registration information from authenticated user identity.
 - Verified controller creation, correct dependency injection and shared dependency identity.
 - Tested factory extensibility, default constructor compatibility and invalid configuration handling.
+
+#### LoginController and Login View — JavaFX MVC Refactoring
+
+- Migrated the legacy Swing login interface to JavaFX using separate FXML and Controller components.
+- Applied MVC and SRP by separating graphical declarations, event handling, authentication logic and persistence.
+- Applied constructor-based Dependency Injection through the shared ControllerFactory.
+- Delegated authentication and input validation to AuthenticationService rather than executing SQL or duplicating business logic inside the controller.
+- Replaced string-based role selection with a strongly typed UserType ComboBox.
+- Integrated authenticated user management through the shared SessionContext.
+- Reused centralized SceneManager navigation without creating additional windows.
+- Distinguished authentication, validation, database and navigation failures.
+- Reused shared CSS conventions to maintain consistent graphical styling.
+- Connected the presentation layer to the existing tested backend architecture.
+
+#### NewCustomerController and New Customer View — JavaFX MVC Refactoring
+
+- Delegated transactional customer and account creation to CustomerService, removing persistence coordination from the graphical interface.
+- Reused service-level meter identifier generation and availability verification through a read-only meter number field.
+- Introduced session-based transfer of pending customer registration information between customer creation and meter configuration interfaces.
+- Prevented repeated customer insertion following navigation failures by distinguishing customer creation from continuation of meter registration.
+- Preserved incomplete meter registration context during navigation within the authenticated session.
+- Introduced administrator access checks and disabled customer creation controls for unauthorized users.
+- Applied DRY and Extract Method through centralized form state management.
+- Used GridPane and ScrollPane to organize customer information and maintain form accessibility.
+- Preserved entered customer information when validation or database operations fail.
+
+### CustomerDetailsController: 
+- the use of 1 query instead of 3 reduced the overhead and optimized by 66.6% 
+- We use LinkedHashSet because unlike regular List they prevent duplicates.
+- Originally, searching required another database query. However, since we already have the entire customer list, 
+- we can perform graphical filtering directly on that list.(trade off: **the complete customer list is retained in memory, requiring O(N) additional storage, and each search takes O(N) time.** )
+-Restricted access to customer listings to authenticated administrators at the presentation layer.
+
+#### ViewInformationController and View Information Interface
+
+- Retrieved customer information using the authenticated user's meter identifier stored in SessionContext, avoiding reliance on user-provided identifiers.
+- Used read-only Label components to separate customer information consultation from modification.
+- Applied Extract Method by separating customer retrieval, information display and graphical state initialization.
+- Cleared previously displayed information before retrieval to prevent stale information from remaining visible after failed operations.
+- Restricted access to the authenticated customer's own profile at the presentation layer.
+
+#### UpdateInformationController and Update Information Interface
+
+- Reused the immutable Customer model through withUpdatedContactInformation(), preserving customer identity while creating an updated domain object.
+- Replaced the locally retained customer object only after successful database persistence.
+- Prevented unnecessary UPDATE queries by detecting whether contact information had actually changed.
+- Used Objects.equals() to perform null-safe comparisons of customer contact information.
+- Introduced local form reset functionality without additional database access.
+- Distinguished local reset from explicit database refresh to reduce unnecessary queries.
+- Centralized customer identity and authorization checks before modifying personal information.
+- Preserved the customer's meter number and name independently of graphical field values.
+- Reused existing service-level validation rather than duplicating business validation inside the controller.
+
+#### SplashController and Splash View
+
+- Replaced manual timing and thread management with JavaFX's PauseTransition mechanism.
+- Preserved interface responsiveness during the splash screen transition without blocking the JavaFX Application Thread.
+- Used an indeterminate ProgressIndicator to communicate application startup.
+- Reused centralized navigation to transition automatically to the login interface.
+- Limited controller dependencies to SceneManager, avoiding unnecessary coupling to business services.
+
+#### Main — Final Presentation Layer Integration
+
+- Completed the Composition Root by registering all eight Member 1 controllers through ControllerFactory.
+- Centralized application dependency creation and constructor-based injection.
+- Reused shared repository, service, navigation and session instances across multiple controllers.
+- Preserved independent controller instances while maintaining shared application state.
+- Established the splash screen as the application entry interface, followed by authentication.
+- Prepared the shared application infrastructure for integration with Member 2's presentation and business components.
+
+#### Presentation Layer — Controller and Workflow Integration Testing
+
+- Introduced reusable JavaFX testing infrastructure to centralize toolkit initialization, JavaFX thread management, FXML loading and graphical component retrieval.
+- Applied DRY and Extract Method to eliminate duplicated testing infrastructure across controller test classes.
+- Tested actual production controllers and FXML interfaces without introducing temporary controllers or modifying production method visibility.
+- Verified FXML field injection, constructor-based dependency injection and graphical event handling through actual JavaFX components.
+- Isolated presentation-layer behavior from database operations using Mockito to mock service dependencies.
+- Used ArgumentCaptor to validate domain objects constructed from graphical form inputs.
+- Verified authentication state management, role-based interface restrictions and customer identity preservation.
+- Validated recovery from database and navigation failures, including prevention of repeated customer and meter registration.
+- Verified that customer listing initialization uses a single retrieval operation and that local filtering and reset do not introduce additional service calls.
+- Validated avoidance of unnecessary customer update operations when submitted information remains unchanged.
+- Verified preservation of immutable customer state following unsuccessful persistence.
+- Tested asynchronous splash screen navigation without blocking the JavaFX Application Thread.
+- Introduced cross-controller workflow integration tests using the real SceneManager, ControllerFactory and shared SessionContext.
+- Verified Scene reuse, pending meter identifier transfer and display of updated customer information across successive interfaces.
+- Maintained independence from MySQL and Member 2's unfinished presentation components during controller testing.

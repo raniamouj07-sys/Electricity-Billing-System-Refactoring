@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="electricity.billing.system.after.controller.MeterInfoController"
+            fitToWidth="true"
+            fitToHeight="true"
+            prefWidth="800"
+            prefHeight="600">
+
+    <StackPane>
+
+        <VBox alignment="CENTER"
+              spacing="22"
+              maxWidth="660"
+              maxHeight="-Infinity">
+
+            <padding>
+                <Insets top="30"
+                        right="30"
+                        bottom="30"
+                        left="30"/>
+            </padding>
+
+            <Label text="Meter Information"
+                   styleClass="page-title"/>
+
+            <Label text="Configure the customer's electricity meter"
+                   wrapText="true"/>
+
+            <VBox spacing="6">
+
+                <Label text="Meter number"/>
+
+                <TextField fx:id="meterNumberField"
+                           editable="false"
+                           maxWidth="Infinity"/>
+
+            </VBox>
+
+            <GridPane hgap="20"
+                      vgap="18">
+
+                <columnConstraints>
+
+                    <ColumnConstraints percentWidth="50"
+                                       hgrow="ALWAYS"/>
+
+                    <ColumnConstraints percentWidth="50"
+                                       hgrow="ALWAYS"/>
+
+                </columnConstraints>
+
+                <VBox spacing="6"
+                      GridPane.columnIndex="0"
+                      GridPane.rowIndex="0">
+
+                    <Label text="Meter location"/>
+
+                    <ComboBox fx:id="meterLocationComboBox"
+                              maxWidth="Infinity"/>
+
+                </VBox>
+
+                <VBox spacing="6"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="0">
+
+                    <Label text="Meter type"/>
+
+                    <ComboBox fx:id="meterTypeComboBox"
+                              maxWidth="Infinity"/>
+
+                </VBox>
+
+                <VBox spacing="6"
+                      GridPane.columnIndex="0"
+                      GridPane.rowIndex="1">
+
+                    <Label text="Phase code"/>
+
+                    <ComboBox fx:id="phaseCodeComboBox"
+                              maxWidth="Infinity"/>
+
+                </VBox>
+
+                <VBox spacing="6"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="1">
+
+                    <Label text="Bill type"/>
+
+                    <ComboBox fx:id="billTypeComboBox"
+                              maxWidth="Infinity"/>
+
+                </VBox>
+
+                <VBox spacing="6"
+                      GridPane.columnIndex="0"
+                      GridPane.rowIndex="2"
+                      GridPane.columnSpan="2">
+
+                    <Label text="Billing days"/>
+
+                    <TextField fx:id="billingDaysField"
+                               promptText="Enter billing period"
+                               maxWidth="Infinity"/>
+
+                </VBox>
+
+            </GridPane>
+
+            <Label fx:id="messageLabel"
+                   styleClass="error-label"
+                   wrapText="true"/>
+
+            <Button fx:id="registerMeterButton"
+                    text="Register Meter"
+                    onAction="#handleRegisterMeter"
+                    styleClass="button, primary-button"
+                    defaultButton="true"
+                    maxWidth="Infinity"/>
+
+            <HBox alignment="CENTER"
+                  spacing="12">
+
+                <Button fx:id="resetButton"
+                        text="Reset"
+                        onAction="#handleReset"
+                        styleClass="button, secondary-button"/>
+
+                <Button text="Back"
+                        onAction="#handleBack"
+                        styleClass="button, secondary-button"/>
+
+            </HBox>
+
+        </VBox>
+
+    </StackPane>
+
+</ScrollPane>
