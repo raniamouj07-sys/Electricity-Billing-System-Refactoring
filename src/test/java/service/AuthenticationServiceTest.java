@@ -1,9 +1,9 @@
 package service;
 
-import electricity.billing.system.after.model.User;
-import electricity.billing.system.after.model.UserType;
-import electricity.billing.system.after.repository.UserRepository;
-import electricity.billing.system.after.service.AuthenticationService;
+import electricity.billing.system.model.User;
+import electricity.billing.system.model.UserType;
+import electricity.billing.system.repository.UserRepository;
+import electricity.billing.system.service.AuthenticationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

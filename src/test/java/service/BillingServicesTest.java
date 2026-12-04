@@ -1,9 +1,14 @@
 package service;
 
-import electricity.billing.system.after.model.*;
-import electricity.billing.system.after.repository.DuplicateBillException;
-import electricity.billing.system.after.service.*;
-import electricity.billing.system.after.strategy.*;
+import electricity.billing.system.model.Bill;
+import electricity.billing.system.model.BillStatus;
+import electricity.billing.system.model.BillType;
+import electricity.billing.system.repository.DuplicateBillException;
+import electricity.billing.system.service.BillCalculationService;
+import electricity.billing.system.service.BillGenerationService;
+import electricity.billing.system.service.PaymentService;
+import electricity.billing.system.strategy.BillingStrategy;
+import electricity.billing.system.strategy.NormalBillingStrategy;
 import org.junit.jupiter.api.*;
 import java.util.*;
 import static fixtures.BillingFixtures.*; 

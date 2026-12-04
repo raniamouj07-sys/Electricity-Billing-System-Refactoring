@@ -1,9 +1,9 @@
 package repository.integration;
-import electricity.billing.system.after.model.Meter;
-import electricity.billing.system.after.model.MeterLocation;
-import electricity.billing.system.after.model.MeterType;
-import electricity.billing.system.after.model.BillType;
-import electricity.billing.system.after.repository.MeterRepository;
+import electricity.billing.system.model.Meter;
+import electricity.billing.system.model.MeterLocation;
+import electricity.billing.system.model.MeterType;
+import electricity.billing.system.model.BillType;
+import electricity.billing.system.repository.MeterRepository;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.AfterEach;

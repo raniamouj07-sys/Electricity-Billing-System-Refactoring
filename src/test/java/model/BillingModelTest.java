@@ -1,6 +1,9 @@
 package model;
 
-import electricity.billing.system.after.model.*;
+import electricity.billing.system.model.Bill;
+import electricity.billing.system.model.BillStatus;
+import electricity.billing.system.model.BillingMonth;
+import electricity.billing.system.model.TaxRates;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

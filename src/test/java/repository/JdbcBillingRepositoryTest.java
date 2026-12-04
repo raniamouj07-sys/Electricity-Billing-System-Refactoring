@@ -1,8 +1,11 @@
 package repository;
 
-import electricity.billing.system.after.Database.ConnectionProvider;
-import electricity.billing.system.after.model.*;
-import electricity.billing.system.after.repository.*;
+import electricity.billing.system.Database.ConnectionProvider;
+import electricity.billing.system.model.Bill;
+import electricity.billing.system.model.BillStatus;
+import electricity.billing.system.model.TaxRates;
+import electricity.billing.system.repository.DuplicateBillException;
+import electricity.billing.system.repository.JdbcBillingRepository;
 import org.junit.jupiter.api.*;
 import java.sql.*;
 import java.util.UUID;
@@ -59,7 +62,7 @@ class JdbcBillingRepositoryTest {
     void insertRetrieveAndPay() {
         assertTrue(repo.findByMeterAndMonth(meter,"January").isEmpty());
 
-        repo.save(new Bill(meter,"January",100,690,BillStatus.UNPAID));
+        repo.save(new Bill(meter,"January",100,690, BillStatus.UNPAID));
 
         Bill b=repo.findByMeterAndMonth(meter,"January").orElseThrow();
 

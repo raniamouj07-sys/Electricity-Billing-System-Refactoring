@@ -1,11 +1,11 @@
 package controller;
 
-import electricity.billing.system.after.controller.LoginController;
-import electricity.billing.system.after.model.User;
-import electricity.billing.system.after.model.UserType;
-import electricity.billing.system.after.navigation.SceneManager;
-import electricity.billing.system.after.navigation.SessionContext;
-import electricity.billing.system.after.service.AuthenticationService;
+import electricity.billing.system.controller.LoginController;
+import electricity.billing.system.model.User;
+import electricity.billing.system.model.UserType;
+import electricity.billing.system.navigation.SceneManager;
+import electricity.billing.system.navigation.SessionContext;
+import electricity.billing.system.service.AuthenticationService;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;

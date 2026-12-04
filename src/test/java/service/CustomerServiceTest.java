@@ -1,8 +1,10 @@
 package service;
-import electricity.billing.system.after.Database.ConnectionProvider;
-import electricity.billing.system.after.model.*;
-import electricity.billing.system.after.repository.*;
-import electricity.billing.system.after.service.CustomerService;
+import electricity.billing.system.Database.ConnectionProvider;
+import electricity.billing.system.model.*;
+import electricity.billing.system.repository.CustomerRepository;
+import electricity.billing.system.repository.MeterRepository;
+import electricity.billing.system.repository.UserRepository;
+import electricity.billing.system.service.CustomerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

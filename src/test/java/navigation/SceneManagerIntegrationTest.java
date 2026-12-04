@@ -1,5 +1,5 @@
 package navigation;
-import electricity.billing.system.after.navigation.SceneManager;
+import electricity.billing.system.navigation.SceneManager;
 import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.Scene;

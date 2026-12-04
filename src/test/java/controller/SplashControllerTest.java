@@ -1,7 +1,7 @@
 package controller;
 
-import electricity.billing.system.after.controller.SplashController;
-import electricity.billing.system.after.navigation.SceneManager;
+import electricity.billing.system.controller.SplashController;
+import electricity.billing.system.navigation.SceneManager;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
