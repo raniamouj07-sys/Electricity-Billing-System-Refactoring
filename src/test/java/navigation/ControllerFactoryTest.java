@@ -1,7 +1,7 @@
 package navigation;
 
-import electricity.billing.system.after.navigation.ControllerFactory;
-import electricity.billing.system.after.navigation.SessionContext;
+import electricity.billing.system.navigation.ControllerFactory;
+import electricity.billing.system.navigation.SessionContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

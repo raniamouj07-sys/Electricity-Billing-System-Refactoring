@@ -1,8 +1,9 @@
 package fixtures;
 
-import electricity.billing.system.after.model.*;
-import electricity.billing.system.after.repository.*;
-import electricity.billing.system.after.service.BillingCustomerDirectory;
+import electricity.billing.system.model.*;
+import electricity.billing.system.repository.BillingRepository;
+import electricity.billing.system.repository.DuplicateBillException;
+import electricity.billing.system.service.BillingCustomerDirectory;
 import java.util.*;
 
 /** Test-only fake implementations; never use these in production. */
@@ -32,7 +33,7 @@ public final class BillingFixtures {
         public synchronized boolean markAsPaid(String m,String p) {
 
             Optional<Bill> found = findByMeterAndMonth(m,p);
-            if (found.isEmpty() || found.get().getStatus()==BillStatus.PAID) return false;
+            if (found.isEmpty() || found.get().getStatus()== BillStatus.PAID) return false;
             Bill b=found.get(); data.remove(b); data.add(new Bill(m,p,b.getUnit(),b.getTotalBill(),BillStatus.PAID)); return true;
         }
     }
@@ -47,7 +48,7 @@ public final class BillingFixtures {
         public Optional<Customer> findCustomer(String m) { return findAllCustomers().stream().filter(c -> c.getMeterNumber().equals(m)).findFirst(); }
 
         public Optional<Meter> findMeter(String m) {
-            return findCustomer(m).map(c -> new Meter(m,MeterLocation.INSIDE,MeterType.ELECTRIC,"011",m.equals("M1")?BillType.NORMAL:BillType.INDUSTRIAL));
+            return findCustomer(m).map(c -> new Meter(m, MeterLocation.INSIDE,MeterType.ELECTRIC,"011",m.equals("M1")?BillType.NORMAL:BillType.INDUSTRIAL));
         }
 
     }

@@ -1,6 +1,9 @@
 package command_strategy;
 
-import electricity.billing.system.after.command.*;
+import electricity.billing.system.command.CalculateBillCommand;
+import electricity.billing.system.command.DashboardActions;
+import electricity.billing.system.command.GenerateBillCommand;
+import electricity.billing.system.command.PayBillCommand;
 import org.junit.jupiter.api.Test;
 import java.util.*;
 import static fixtures.BillingFixtures.*;

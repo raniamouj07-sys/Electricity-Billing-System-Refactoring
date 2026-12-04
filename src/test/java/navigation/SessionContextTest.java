@@ -1,8 +1,8 @@
 package navigation;
 
-import electricity.billing.system.after.model.User;
-import electricity.billing.system.after.model.UserType;
-import electricity.billing.system.after.navigation.SessionContext;
+import electricity.billing.system.model.User;
+import electricity.billing.system.model.UserType;
+import electricity.billing.system.navigation.SessionContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

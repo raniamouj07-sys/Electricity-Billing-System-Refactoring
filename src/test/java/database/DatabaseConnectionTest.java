@@ -1,6 +1,6 @@
 package database;
 
-import electricity.billing.system.after.Database.DatabaseConnection;
+import electricity.billing.system.Database.DatabaseConnection;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

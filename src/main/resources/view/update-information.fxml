@@ -14,7 +14,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="electricity.billing.system.after.controller.UpdateInformationController"
+            fx:controller="electricity.billing.system.controller.UpdateInformationController"
             fitToWidth="true"
             fitToHeight="true"
             prefWidth="800"

@@ -1,8 +1,10 @@
 
 package navigation;
 
-import electricity.billing.system.after.navigation.*;
-import electricity.billing.system.after.model.User;
+import electricity.billing.system.model.User;
+import electricity.billing.system.navigation.BillingModule;
+import electricity.billing.system.navigation.SceneManager;
+import electricity.billing.system.navigation.SessionContext;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.*;

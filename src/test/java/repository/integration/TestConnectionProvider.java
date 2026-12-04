@@ -1,5 +1,5 @@
 package repository.integration;
-import electricity.billing.system.after.Database.ConnectionProvider;
+import electricity.billing.system.Database.ConnectionProvider;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

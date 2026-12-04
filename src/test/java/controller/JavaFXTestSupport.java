@@ -1,6 +1,6 @@
 package controller;
 
-import electricity.billing.system.after.navigation.ControllerFactory;
+import electricity.billing.system.navigation.ControllerFactory;
 
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;

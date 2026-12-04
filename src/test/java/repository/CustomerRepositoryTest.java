@@ -1,9 +1,9 @@
 package repository;
 
-import electricity.billing.system.after.repository.*;
-import electricity.billing.system.after.Database.ConnectionProvider;
-import electricity.billing.system.after.model.Customer;
+import electricity.billing.system.Database.ConnectionProvider;
+import electricity.billing.system.model.Customer;
 
+import electricity.billing.system.repository.CustomerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

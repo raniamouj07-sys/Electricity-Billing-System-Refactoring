@@ -1,6 +1,9 @@
 package model;
 
-import electricity.billing.system.after.model.*;
+import electricity.billing.system.model.BillType;
+import electricity.billing.system.model.Meter;
+import electricity.billing.system.model.MeterLocation;
+import electricity.billing.system.model.MeterType;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
