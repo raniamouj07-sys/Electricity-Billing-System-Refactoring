@@ -62,13 +62,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Legacy Swing dependency -->
-        <dependency>
-            <groupId>net.proteanit.sql</groupId>
-            <artifactId>rs2xml</artifactId>
-            <version>1.0</version>
-        </dependency>
-
     </dependencies>
 
     <build>
