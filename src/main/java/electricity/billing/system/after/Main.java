@@ -23,6 +23,13 @@ import electricity.billing.system.after.controller.CustomerDetailsController;
 import electricity.billing.system.after.controller.ViewInformationController;
 import electricity.billing.system.after.controller.UpdateInformationController;
 
+import electricity.billing.system.after.command.*;
+import electricity.billing.system.after.repository.JdbcBillingRepository;
+import electricity.billing.system.after.service.BillingCustomerDirectoryAdapter;
+import electricity.billing.system.after.navigation.BillingModule;
+
+import java.util.Map;
+
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -135,9 +142,58 @@ public class Main extends Application {
                 )
         );
 
-        sceneManager.setControllerFactory(controllerFactory);
+        JdbcBillingRepository billingRepository =
+                new JdbcBillingRepository(connectionProvider);
+
+        BillingCustomerDirectoryAdapter directory =
+                new BillingCustomerDirectoryAdapter(
+                        customerRepository,
+                        meterRepository
+                );
+
+        BillingModule billingModule = new BillingModule(
+                sceneManager,
+                sessionContext,
+                billingRepository,
+                directory,
+
+                user -> Map.<String, Command>of(
+                        "New Customer",
+                        () -> openView(sceneManager, "new-customer.fxml"),
+
+                        "Customer Details",
+                        () -> openView(sceneManager, "customer-details.fxml"),
+
+                        "View Information",
+                        () -> openView(sceneManager, "view-information.fxml"),
+
+                        "Update Information",
+                        () -> openView(sceneManager, "update-information.fxml")
+                ),
+
+                () -> openView(sceneManager, "login.fxml"),
+
+                controllerFactory::call
+        );
+
+        sceneManager.setControllerFactory(
+                billingModule::createController
+        );
 
         sceneManager.switchScene("splash.fxml");
+    }
+
+    private static void openView(
+            SceneManager scenes,
+            String view
+    ) {
+        try {
+            scenes.switchScene(view);
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(
+                    "Unable to open " + view, e
+            );
+        }
     }
 
     public static void main(String[] args) {

@@ -1,3 +1,5 @@
+package model;
+
 import electricity.billing.system.after.model.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

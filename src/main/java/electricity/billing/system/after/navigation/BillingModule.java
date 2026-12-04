@@ -6,6 +6,7 @@ import electricity.billing.system.after.model.*;
 import electricity.billing.system.after.repository.BillingRepository;
 import electricity.billing.system.after.service.*;
 import electricity.billing.system.after.strategy.*;
+import electricity.billing.system.after.navigation.SessionContext;
 import java.io.IOException;
 import java.util.*;
 import java.util.function.Function;
@@ -14,20 +15,21 @@ import java.util.function.Function;
 public final class BillingModule {
 
     private final SceneManager scenes;
+    private final SessionContext sessionContext;
     private final BillCalculationService calculation;
     private final BillGenerationService generation;
     private final PaymentService payment;
     private final Function<User,Map<String,Command>> member1Actions;
     private final Runnable onLogout;
     private final Function<Class<?>,Object> otherControllers;
-    private User actor;
     private Bill pending;
 
-    public BillingModule(SceneManager scenes,BillingRepository bills,BillingCustomerDirectory directory,
+    public BillingModule(SceneManager scenes,SessionContext sessionContext,BillingRepository bills,BillingCustomerDirectory directory,
                          Function<User,Map<String,Command>> member1Actions,Runnable onLogout,
                          Function<Class<?>,Object> otherControllers) {
 
         this.scenes=Objects.requireNonNull(scenes);
+        this.sessionContext = Objects.requireNonNull(sessionContext);
         this.member1Actions=Objects.requireNonNull(member1Actions);
         this.onLogout=Objects.requireNonNull(onLogout);
         this.otherControllers=Objects.requireNonNull(otherControllers);
@@ -38,20 +40,26 @@ public final class BillingModule {
     }
 
     public void openDashboard(User authenticatedUser) {
-        actor=Objects.requireNonNull(authenticatedUser);
-        pending=null;
+        sessionContext.setAuthenticatedUser(
+                Objects.requireNonNull(authenticatedUser)
+        );
+
+        pending = null;
         navigate("dashboard.fxml");
     }
-
     public void logout() {
-        actor=null;
-        pending=null;
+        sessionContext.clear();
+        pending = null;
         onLogout.run();
     }
 
     private User user() {
-        if (actor==null)
+        User actor = sessionContext.getAuthenticatedUser();
+
+        if (actor == null) {
             throw new SecurityException("Login required.");
+        }
+
         return actor;
     }
 

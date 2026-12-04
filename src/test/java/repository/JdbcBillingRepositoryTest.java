@@ -1,3 +1,5 @@
+package repository;
+
 import electricity.billing.system.after.Database.ConnectionProvider;
 import electricity.billing.system.after.model.*;
 import electricity.billing.system.after.repository.*;
