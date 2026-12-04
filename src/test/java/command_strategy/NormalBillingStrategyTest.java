@@ -1,3 +1,5 @@
+package command_strategy;
+
 import electricity.billing.system.after.model.TaxRates;
 import electricity.billing.system.after.strategy.NormalBillingStrategy;
 import org.junit.jupiter.api.Test;

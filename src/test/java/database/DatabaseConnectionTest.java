@@ -1,3 +1,5 @@
+package database;
+
 import electricity.billing.system.after.Database.DatabaseConnection;
 import org.junit.jupiter.api.Test;
 
